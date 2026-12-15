@@ -1,41 +1,61 @@
 # Project 17 · Binary Search Trees
 
-A binary search tree stores numbers in cards with two links. Smaller numbers
-go left and bigger numbers go right. A balanced tree keeps those paths short
-so a search can skip whole branches.
+Imagine a set of numbered cards linked together. At every card, the smaller numbers are on the left and the bigger ones are on the right. That rule lets you skip a whole side when you search. A **balanced** tree keeps those paths short, so finding, adding, or removing a card can take fewer steps. Odin asks you to build one, make it lean, then rebuild it so it stands evenly again.
 
 **Project walkthrough** · [Full guide in Full_Stack](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-binary-search-trees.md)
 
-## Run it
+## Follow a search
 
-Open the project folder in Ubuntu WSL with Node.js available. This project
-uses Node's built-in tools, so there are no npm packages to install.
+<a href="docs/diagrams/bst-find-five.svg"><img src="docs/diagrams/bst-find-five.svg" alt="The highlighted search path goes from 7 to 3 to 5" width="100%"></a>
+
+**How to read it.** Start at the top card, `7`. You want `5`. Since `5` is smaller than `7`, follow the left line to `3`. Since `5` is bigger than `3`, follow the right line and find it. You visited three cards and skipped the entire side starting at `9`.
+
+## Run the checks
+
+Node.js runs both scripts and supplies the tool that checks the answers. No npm packages are needed.
+
+Open Ubuntu WSL. If you already have the project folder, skip the clone command and enter your existing copy.
 
 ```bash
-# Run the fixed checks and the random balance demo.
+# Clone the project into an odin-binary-search-trees folder.
+git clone https://github.com/Gregwrightbjj/odin-binary-search-trees.git
+
+# Enter the cloned folder so Node can find main.mjs.
+cd odin-binary-search-trees
+
+# Confirm Node is available in WSL. Expect a version starting with v.
+node --version
+
+# Run the small-tree checks and the random balance demo.
 node main.mjs
 ```
 
-Look for **Small-tree checks passed.** The random tree should report **true**
-for its initial balance, **false** after the large inserts, and **true** again
-after rebuilding. The random numbers can differ each time.
+The test checks known answers on a small tree first. The demo then builds a random tree, makes one side too long, and rebuilds it. The lines below are excerpts. Your run also prints four visit orders under **Initial tree** and **After rebuilding**, and the random values will vary.
 
-## Follow a search
+```text
+Small-tree checks passed.
 
-To find `5` in the small tree, start at `7`, go left to `3`, then right to `5`.
-That search skips the entire side starting at `9`.
+Initial tree
+Balanced: true
 
-In the random demo, `101` through `104` form a chain on the right. Rebuilding
-keeps those numbers and moves the cards into shorter paths. Compare the two
-`In` lines to see which values the tree holds.
+After inserting 101, 102, 103, 104 · balanced: false
+
+After rebuilding
+Balanced: true
+```
+
+Read the three balance results in order. The tree starts balanced, becomes unbalanced after adding four large numbers on the right, and becomes balanced again after rebuilding. Compare the two `In` lines, which print the numbers in sorted order. The second should contain the first list plus `101, 102, 103, 104`.
+
+## Project files
 
 | File | Job |
 | --- | --- |
 | `tree.mjs` | Builds the tree and handles search, changes, traversals, and balance. |
 | `main.mjs` | Checks known answers and prints the random demo. |
 
-If Node prints an assertion error, open `main.mjs` at the first failing line
-and compare `actual` with `expected`.
+## If a check fails
+
+If Node cannot find `main.mjs`, check that both scripts are in `odin-binary-search-trees` and that your terminal is in that folder. If Node prints an assertion error, open `main.mjs` at the first failing line and compare `actual` with `expected`.
 
 [The Odin Project assignment](https://www.theodinproject.com/lessons/javascript-binary-search-trees)
 
