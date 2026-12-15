@@ -38,3 +38,7 @@ If Node prints an assertion error, open `main.mjs` at the first failing line
 and compare `actual` with `expected`.
 
 [The Odin Project assignment](https://www.theodinproject.com/lessons/javascript-binary-search-trees)
+
+## What you just did
+
+You built a tree that skips whole branches during a search, then made it lean by adding `101` through `104`. You rebuilt it and checked that its first balanced result, unbalanced result, and final balanced result were `true → false → true`. The matching sorted values before and after rebuilding prove every number survived.
